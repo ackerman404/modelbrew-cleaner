@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelbrew-cleaner"
+version = "0.1.0"
+description = "Fine-tuning dataset cleaner: typed PII with checksum validation, semantic dedup, label-error detection, prompt-safety and 250+ quality checks for instruction/chat/DPO data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "ModelBrew"}]
+keywords = ["dataset", "cleaning", "fine-tuning", "llm", "data-quality", "pii", "deduplication"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2",
+    "rapidfuzz>=3",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.2"]
+llm = ["anthropic>=0.30"]
+ml = ["transformers>=4.40", "tiktoken"]
+all = ["sentence-transformers>=2.2", "anthropic>=0.30", "transformers>=4.40", "tiktoken"]
+
+[project.urls]
+Homepage = "https://modelbrew.ai"
+"Hugging Face" = "https://huggingface.co/ModelBrew"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
