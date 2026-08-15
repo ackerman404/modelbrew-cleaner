@@ -48,5 +48,9 @@ def issue_summary(rows):
 
 
 def export_clean(rows, target_profile: str = "modelbrew", drop_critical_rows: bool = True):
-    """Export validated rows, dropping critical-severity rows by default."""
-    return export_rows(rows, target_profile, drop_critical_rows=drop_critical_rows)
+    """Export validated rows, dropping critical-severity rows by default.
+
+    Returns the exported file content as a string (JSONL for most profiles).
+    """
+    payload, _filename, _mime = export_rows(rows, target_profile, drop_critical_rows=drop_critical_rows)
+    return payload.decode("utf-8-sig") if payload[:3] == b"\xef\xbb\xbf" else payload.decode("utf-8")
